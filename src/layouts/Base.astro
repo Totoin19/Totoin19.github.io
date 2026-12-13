@@ -1,6 +1,8 @@
 ---
 import '@fontsource-variable/gabarito';
 import '@fontsource-variable/nunito';
+import gabarito from '@fontsource-variable/gabarito/files/gabarito-latin-wght-normal.woff2?url';
+import nunito from '@fontsource-variable/nunito/files/nunito-latin-wght-normal.woff2?url';
 import '../styles/marcas.css';
 import '../styles/global.css';
 import { SITE } from '../../site.config.mjs';
@@ -27,6 +29,7 @@ const absoluta = (caminho: string) => new URL(caminho, SITE.url).href;
     <title>{titulo}</title>
     <meta name="description" content={descricao} />
     <meta name="theme-color" content={corTema} />
+    {[gabarito, nunito].map((fonte) => <link rel="preload" href={fonte} as="font" type="font/woff2" crossorigin />)}
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     {indexar ? <link rel="canonical" href={absoluta(Astro.url.pathname)} /> : <meta name="robots" content="noindex" />}
     {alternativas.map((a) => <link rel="alternate" hreflang={a.idioma} href={absoluta(a.href)} />)}

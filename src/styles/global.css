@@ -7,8 +7,8 @@
   --linha: #dde4ee;
   --menta: #35d0ba;
   --menta-tinta: #0b6b60;
-  --titulo: 'Gabarito Variable', system-ui, sans-serif;
-  --texto: 'Nunito Variable', system-ui, sans-serif;
+  --titulo: 'Gabarito Variable', 'Segoe UI', Roboto, Arial, sans-serif;
+  --texto: 'Nunito Variable', 'Segoe UI', Roboto, Arial, sans-serif;
   color-scheme: light;
 }
 *, *::before, *::after { box-sizing: border-box; }
