@@ -1,0 +1,17 @@
+---
+import { SITE } from '../../site.config.mjs';
+---
+<nav class="faixa" aria-label="Principal">
+  <a class="marca" href="/">{SITE.nome}</a>
+  <div>
+    <a href="/#apps">Apps</a>
+    <a href="/#tecnologias">Tecnologias</a>
+  </div>
+</nav>
+<style>
+  nav { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 24px; padding-block: 16px; }
+  a { display: inline-block; padding-block: 8px; text-decoration: none; font-weight: 700; font-size: 1rem; }
+  a:hover { text-decoration: underline; text-underline-offset: 4px; }
+  .marca { font-family: var(--titulo); font-weight: 700; font-size: 1.15rem; }
+  div { display: flex; gap: 20px; }
+</style>

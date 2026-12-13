@@ -1,0 +1,113 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import Topo from '../components/Topo.astro';
+import Rodape from '../components/Rodape.astro';
+import CartaoApp from '../components/CartaoApp.astro';
+import { SITE } from '../../site.config.mjs';
+import { apps, imagem } from '../data/apps';
+
+const grupos = [
+  { titulo: 'Disponíveis agora', lista: apps.filter((a) => a.status === 'publicado') },
+  { titulo: 'Em breve na Google Play', lista: apps.filter((a) => a.status === 'em-breve') },
+].filter((g) => g.lista.length);
+
+const tecnologias = [
+  { nome: 'Apps Android', itens: ['React Native', 'Expo', 'Capacitor', 'TypeScript'], texto: 'Apps que funcionam sem internet, com widget, notificações e publicação na Google Play.' },
+  { nome: 'Back-end', itens: ['PHP', 'Laravel', 'Node.js', 'NestJS'], texto: 'APIs com autenticação, filas, tarefas agendadas e testes automatizados.' },
+  { nome: 'Front-end', itens: ['Vue', 'React', 'JavaScript', 'PWA'], texto: 'Interfaces rápidas, pensadas primeiro para o celular.' },
+  { nome: 'Dados e servidor', itens: ['PostgreSQL', 'Linux', 'Apache', 'Firebase'], texto: 'Do modelo do banco ao servidor no ar, com notificações push.' },
+];
+const dadosPessoa = {
+  '@context': 'https://schema.org', '@type': 'Person', name: SITE.nome, url: SITE.url,
+  jobTitle: 'Desenvolvedor de apps', sameAs: [SITE.github],
+};
+---
+<Base
+  titulo={`${SITE.nome} · Apps Android`}
+  descricao="Apps Android simples, bonitos e rápidos, feitos do servidor à tela do celular."
+>
+  <script is:inline slot="head" type="application/ld+json" set:html={JSON.stringify(dadosPessoa)} />
+  <a class="pular" href="#apps">Ir para os apps</a>
+  <header class="escuro">
+    <Topo />
+    <div class="faixa abertura">
+      <div>
+        <h1>Apps que cabem no dia a dia.</h1>
+        <p>Simples, bonitos e rápidos. Feitos do começo ao fim: a ideia, o servidor e a tela do celular.</p>
+        <div class="acoes">
+          <a class="botao principal" href={`mailto:${SITE.email}`}>Falar comigo</a>
+          <a class="botao contorno" href={SITE.github}>GitHub</a>
+        </div>
+      </div>
+      <ul class="icones" aria-label="Atalhos para os apps">
+        {apps.map((app) => (
+          <li>
+            <a href={`/${app.slug}/`}>
+              <Image src={imagem(app.slug, 'icone.webp')} alt="" width={80} height={80} densities={[1, 2]} loading="eager" />
+              <span>{app.nome}</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </header>
+
+  <main>
+    <section id="apps" class="faixa">
+      {grupos.map((g) => (
+        <>
+          <h2>{g.titulo}</h2>
+          <ul class="cartoes">{g.lista.map((app) => <CartaoApp app={app} />)}</ul>
+        </>
+      ))}
+    </section>
+
+    <section id="tecnologias" class="faixa">
+      <h2>Tecnologias</h2>
+      <ul class="tecnologias">
+        {tecnologias.map((t) => (
+          <li>
+            <h3>{t.nome}</h3>
+            <p class="itens">{t.itens.join(', ')}</p>
+            <p>{t.texto}</p>
+          </li>
+        ))}
+      </ul>
+    </section>
+  </main>
+  <Rodape />
+</Base>
+<style>
+  header { background: var(--tinta); color: #fff; }
+  .abertura { display: grid; gap: 44px; align-items: center; padding-block: 36px 60px; }
+  h1 { font-size: clamp(3rem, 13vw, 5.4rem); font-weight: 800; line-height: 0.96; letter-spacing: -0.02em; }
+  .abertura p { margin-top: 20px; max-width: 33rem; color: #c3cddd; font-size: 1.2rem; line-height: 1.45; }
+  .acoes { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
+  .principal { background: var(--menta); color: var(--tinta); }
+  .icones { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 22px 10px; }
+  .icones a { display: grid; justify-items: center; gap: 9px; text-decoration: none; text-align: center; font-size: 0.84rem; font-weight: 700; line-height: 1.2; color: #dbe3ef; }
+  .icones img { width: min(100%, 72px); border-radius: 23%; transition: transform 0.2s ease-out; }
+  .icones a:hover img { transform: scale(1.07); }
+
+  main { padding-bottom: 80px; }
+  section { padding-top: 64px; scroll-margin-top: 8px; }
+  h2 { font-size: clamp(1.9rem, 6vw, 2.6rem); }
+  .cartoes { display: grid; gap: 18px; margin: 24px 0 60px; }
+  #apps { padding-bottom: 0; }
+  #apps .cartoes:last-child { margin-bottom: 0; }
+
+  .tecnologias { display: grid; gap: 0 64px; margin-top: 24px; }
+  .tecnologias li { padding-block: 24px; border-top: 1px solid var(--linha); }
+  .tecnologias h3 { font-family: var(--texto); font-weight: 800; font-size: 1rem; letter-spacing: 0; color: var(--menta-tinta); }
+  .tecnologias p { margin-top: 6px; color: var(--apagado); }
+  .tecnologias .itens { font-family: var(--titulo); font-weight: 700; font-size: clamp(1.4rem, 5vw, 1.75rem); line-height: 1.2; letter-spacing: -0.005em; color: var(--tinta); }
+
+  @media (min-width: 480px) { .icones a { font-size: 0.95rem; } }
+  @media (min-width: 900px) {
+    .abertura { grid-template-columns: 1.15fr 1fr; gap: 64px; padding-block: 64px 96px; }
+    .cartoes { grid-template-columns: 1fr 1fr; gap: 22px; }
+    .tecnologias { grid-template-columns: 1fr 1fr; }
+    section { padding-top: 88px; }
+  }
+</style>

@@ -1,0 +1,40 @@
+:root {
+  --tinta: #0f1b2d;
+  --tinta-2: #1b2a42;
+  --papel: #f5f7fa;
+  --branco: #ffffff;
+  --apagado: #56627a;
+  --linha: #dde4ee;
+  --menta: #35d0ba;
+  --menta-tinta: #0b6b60;
+  --titulo: 'Gabarito Variable', system-ui, sans-serif;
+  --texto: 'Nunito Variable', system-ui, sans-serif;
+  color-scheme: light;
+}
+*, *::before, *::after { box-sizing: border-box; }
+* { margin: 0; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+body { background: var(--papel); color: var(--tinta); font-family: var(--texto); font-size: 1.0625rem; line-height: 1.55; }
+h1, h2, h3 { font-family: var(--titulo); letter-spacing: -0.01em; line-height: 1.1; text-wrap: balance; }
+p { text-wrap: pretty; }
+img { display: block; max-width: 100%; height: auto; }
+a { color: inherit; }
+ul { padding: 0; list-style: none; }
+:focus-visible { outline: 3px solid var(--menta-tinta); outline-offset: 3px; border-radius: 6px; }
+.escuro :focus-visible { outline-color: var(--menta); }
+
+.faixa { width: 100%; max-width: 1120px; margin-inline: auto; padding-inline: 20px; }
+.botao {
+  display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 10px 22px;
+  border-radius: 999px; font-weight: 800; text-decoration: none; overflow-wrap: anywhere;
+}
+.botao:hover { filter: brightness(1.07); }
+.botao.contorno { background: none; border: 1.5px solid currentColor; }
+.pular { position: absolute; left: -999px; }
+.pular:focus { left: 16px; top: 16px; z-index: 9; background: #fff; color: var(--tinta); padding: 10px 16px; }
+
+@media (min-width: 768px) { .faixa { padding-inline: 32px; } }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { transition: none !important; }
+}

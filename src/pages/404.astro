@@ -1,0 +1,20 @@
+---
+import Base from '../layouts/Base.astro';
+import Topo from '../components/Topo.astro';
+import Rodape from '../components/Rodape.astro';
+---
+<Base titulo="Página não encontrada" descricao="Esta página não existe ou mudou de endereço." indexar={false}>
+  <Topo />
+  <main class="faixa">
+    <h1>Esta página não existe</h1>
+    <p>O endereço pode ter mudado. Os apps e as políticas de privacidade estão todos na página inicial.</p>
+    <a class="botao" href="/">Ver os apps</a>
+  </main>
+  <Rodape />
+</Base>
+<style>
+  main { padding-block: 72px 120px; }
+  h1 { font-size: clamp(2rem, 8vw, 3.2rem); }
+  p { margin: 16px 0 28px; max-width: 34rem; color: var(--apagado); font-size: 1.05rem; }
+  .botao { background: var(--tinta); color: #fff; }
+</style>

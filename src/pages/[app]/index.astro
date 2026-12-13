@@ -1,0 +1,117 @@
+---
+import { Image, getImage } from 'astro:assets';
+import Base from '../../layouts/Base.astro';
+import Topo from '../../components/Topo.astro';
+import Rodape from '../../components/Rodape.astro';
+import { SITE } from '../../../site.config.mjs';
+import { apps, estiloLetra, imagem, linkPlay, linkPrivacidade, type App } from '../../data/apps';
+
+export const getStaticPaths = () => apps.map((app) => ({ params: { app: app.slug }, props: { app } }));
+const { app } = Astro.props as { app: App };
+const play = linkPlay(app);
+const email = app.email ?? SITE.email;
+const capa = await getImage({ src: imagem(app.slug, 'capa.jpg'), format: 'jpg', width: 1024 });
+---
+<Base titulo={`${app.nome} · ${SITE.nome}`} descricao={app.frase} imagem={capa.src} corTema={app.cor.fundo}>
+  <div style={`--fundo:${app.cor.fundo};--cor:${app.cor.texto};--botao:${app.cor.botao};--botao-texto:${app.cor.botaoTexto};${estiloLetra(app)}`}>
+    <header>
+      <Topo />
+      <div class="faixa abertura">
+        <div class="texto">
+          <Image src={imagem(app.slug, 'icone.webp')} alt="" width={88} height={88} densities={[1, 2]} loading="eager" />
+          <h1>{app.nome}</h1>
+          <p class="frase">{app.frase}</p>
+          <p>{app.descricao}</p>
+          <div class="acoes">
+            {play && <a class="botao cheio" href={play}>Baixar na Google Play</a>}
+            {app.site && <a class:list={['botao', play ? 'contorno' : 'cheio']} href={app.site}>Abrir o site</a>}
+            {app.status === 'em-breve' && <p class="breve">Em breve na Google Play</p>}
+          </div>
+        </div>
+        <div class="tela">
+          <Image src={imagem(app.slug, 'tela.webp')} alt={`Tela do ${app.nome}: ${app.capturas[0]}`} widths={[300, 600]} sizes="300px" loading="eager" />
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <section class="faixa">
+        <h2>O que ele faz</h2>
+        <ul class="recursos">
+          {app.recursos.map((r) => <li><h3>{r.titulo}</h3><p>{r.texto}</p></li>)}
+        </ul>
+      </section>
+
+      <section aria-labelledby="telas">
+        <h2 id="telas" class="faixa">Por dentro do app</h2>
+        <ul class="galeria" tabindex="0" aria-labelledby="telas">
+          {app.capturas.map((alt, i) => (
+            <li><Image src={imagem(app.slug, `captura-${i + 1}.webp`)} alt={alt} widths={[260, 520]} sizes="260px" /></li>
+          ))}
+        </ul>
+      </section>
+
+      <section class="faixa ajuda">
+        <div>
+          <h2>Seus dados</h2>
+          <p>{app.dados}</p>
+          <ul>
+            <li><a href={linkPrivacidade(app)}>Política de privacidade</a></li>
+            {app.termos && <li><a href={app.termos}>Termos de uso</a></li>}
+            {app.exclusao && <li><a href={app.exclusao}>Excluir minha conta</a></li>}
+          </ul>
+        </div>
+        <div>
+          <h2>Suporte</h2>
+          <p>Algo não funcionou ou tem uma sugestão? Escreva contando o modelo do celular e o que aconteceu.</p>
+          <ul><li><a href={`mailto:${email}?subject=${encodeURIComponent(app.nome)}`}>{email}</a></li></ul>
+        </div>
+      </section>
+    </main>
+  </div>
+  <Rodape />
+</Base>
+<style>
+  header { background: var(--fundo); color: var(--cor); overflow: hidden; }
+  header :focus-visible { outline-color: var(--cor); }
+  .abertura { display: grid; gap: 40px; padding-top: 28px; }
+  .texto img { border-radius: 23%; }
+  h1 {
+    margin-top: 22px; font-family: var(--letra), var(--titulo); font-weight: var(--letra-peso);
+    font-size: calc(clamp(2.5rem, 10vw, 4.3rem) * var(--letra-escala)); line-height: 1;
+  }
+  .abertura p { margin-top: 14px; max-width: 34rem; }
+  .abertura .frase { font-size: clamp(1.15rem, 4vw, 1.35rem); font-weight: 700; line-height: 1.35; }
+  .acoes { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
+  .cheio { background: var(--botao); color: var(--botao-texto); }
+  .abertura .breve { margin: 0; font-weight: 600; padding: 11px 20px; border-radius: 999px; border: 1.5px dashed currentColor; }
+  .tela { justify-self: center; width: min(72%, 290px); height: 380px; }
+  .tela img { width: 100%; border-radius: 26px; box-shadow: 0 0 0 6px rgb(10 14 22 / 0.9), 0 24px 50px rgb(10 14 22 / 0.3); }
+
+  main { padding-bottom: 80px; }
+  section { padding-top: 64px; }
+  h2 { font-size: clamp(1.5rem, 5vw, 2rem); }
+  .recursos { display: grid; gap: 26px 48px; margin-top: 26px; }
+  .recursos h3 { font-size: 1.3rem; }
+  .recursos p { margin-top: 4px; color: var(--apagado); }
+
+  .galeria {
+    display: flex; gap: 16px; overflow-x: auto; scroll-snap-type: x proximity; margin-top: 8px;
+    padding-block: 18px 26px; padding-inline: max(20px, calc((100% - 1120px) / 2 + 32px));
+  }
+  .galeria li { flex: none; width: 236px; scroll-snap-align: center; }
+  .galeria img { border-radius: 20px; border: 1px solid var(--linha); }
+
+  .ajuda { display: grid; gap: 40px; }
+  .ajuda p { margin-top: 10px; color: #33415a; max-width: 32rem; }
+  .ajuda ul { margin-top: 10px; }
+  .ajuda a { display: inline-block; padding-block: 7px; color: var(--menta-tinta); font-weight: 600; text-underline-offset: 4px; overflow-wrap: anywhere; }
+
+  @media (min-width: 640px) { .recursos { grid-template-columns: 1fr 1fr; } .ajuda { grid-template-columns: 1fr 1fr; gap: 48px; } }
+  @media (min-width: 860px) {
+    .abertura { grid-template-columns: 1fr 320px; gap: 64px; }
+    .texto { padding-block: 28px 80px; }
+    .tela { width: 290px; height: auto; max-height: 500px; padding-top: 12px; }
+    .galeria li { width: 260px; }
+  }
+</style>

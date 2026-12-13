@@ -1,0 +1,205 @@
+// Todos os apps do site. A ordem aqui é a ordem na página inicial.
+// Quando um app sair na Play, mude `status` para 'publicado': o botão da loja aparece sozinho.
+
+export interface App {
+  slug: string;
+  nome: string;
+  /** Frase do cartão e do topo da página. */
+  frase: string;
+  descricao: string;
+  status: 'publicado' | 'em-breve';
+  /** Pacote na Google Play. O botão só aparece com status 'publicado'. */
+  play?: string;
+  /** Site próprio do app. */
+  site?: string;
+  /** Políticas hospedadas fora daqui. Sem isso, usa src/content/privacidade/<slug>. */
+  privacidade?: string;
+  exclusao?: string;
+  termos?: string;
+  /** E-mail de suporte, se for diferente do geral. */
+  email?: string;
+  /** Uma linha sobre onde ficam os dados. */
+  dados: string;
+  cor: { fundo: string; texto: string; botao: string; botaoTexto: string };
+  /** Letra da marca, usada no nome do app: família, peso e ajuste de tamanho (fontes em src/styles/marcas.css). */
+  letra: { fonte: string; peso: number; escala?: number };
+  recursos: { titulo: string; texto: string }[];
+  /** Descrição de cada captura, na ordem de src/assets/apps/<slug>/captura-N.webp */
+  capturas: string[];
+}
+
+export const apps: App[] = [
+  {
+    slug: 'desfumaca',
+    nome: 'Desfumaça',
+    frase: 'Conte seus dias sem cigarro e veja quanto dinheiro já economizou.',
+    descricao: 'Você informa a data de início, quantos cigarros fumava por dia e o preço do maço. O app faz as contas. Em português, espanhol, inglês e francês.',
+    status: 'publicado',
+    play: 'com.desfumaca.app',
+    dados: 'Sem cadastro. Seus registros ficam só no seu celular.',
+    cor: { fundo: '#D5F2DC', texto: '#0B3D1E', botao: '#15703A', botaoTexto: '#FFFFFF' },
+    letra: { fonte: 'Nunito Variable', peso: 900 },
+    recursos: [
+      { titulo: 'Dias sem cigarro', texto: 'Um anel de progresso com metas de 1 semana, 1 mês, 3 meses, 1 ano e além.' },
+      { titulo: 'Dinheiro economizado', texto: 'Quanto você deixou de gastar, na sua moeda, atualizado todo dia.' },
+      { titulo: 'Conquistas', texto: 'Medalhas pelos dias, pela economia e pela constância, com cartões para compartilhar.' },
+      { titulo: 'Histórico sem julgamento', texto: 'Registre os dias em que fumou, inclusive anteriores, e edite quando quiser.' },
+    ],
+    capturas: ['Início com 33 dias sem cigarro e a economia', 'Lista de conquistas', 'Escolha do cartão para compartilhar', 'Registro de cigarros do dia', 'Histórico de registros'],
+  },
+  {
+    slug: 'meu-dengo',
+    nome: 'Meu Dengo',
+    frase: 'O app só do casal: beijo pelo widget, dias juntos, bodas e mimos.',
+    descricao: 'Para namorados, noivos e casados que querem um jeito simples e carinhoso de ficar pertinho todos os dias, mesmo na correria. Para maiores de 18 anos.',
+    status: 'publicado',
+    play: 'app.meudengo',
+    site: 'https://meudengo.app.br/',
+    privacidade: 'https://meudengo.app.br/privacidade',
+    termos: 'https://meudengo.app.br/termos',
+    exclusao: 'https://meudengo.app.br/excluir-conta',
+    email: 'conttatomeudengo@gmail.com',
+    dados: 'O que vocês trocam fica só entre vocês dois. A conta pode ser excluída no app ou pelo site.',
+    cor: { fundo: '#D42B53', texto: '#FFFFFF', botao: '#FFFFFF', botaoTexto: '#A3153A' },
+    letra: { fonte: 'Baloo 2', peso: 700, escala: 1.08 },
+    recursos: [
+      { titulo: 'Vocês na tela inicial', texto: 'O widget mostra a foto e os dias juntos. Um toque nele manda um beijo na hora.' },
+      { titulo: 'Mande um dengo', texto: 'Beijo, abraço, cafuné ou saudade, com notificação e respostas rápidas.' },
+      { titulo: 'Pergunta do dia', texto: 'A resposta do seu dengo só aparece depois que você responder.' },
+      { titulo: 'Bodas e datas', texto: 'Contador de dias juntos, mêsversários, bodas e contagem regressiva.' },
+    ],
+    capturas: ['Tela inicial do casal', 'Widget na tela inicial do celular', 'Beijo enviado', 'Atos de amor', 'Pergunta do dia', 'Potinho do amor', 'Resumo da semana a dois'],
+  },
+  {
+    slug: 'sei-mais-que-voce',
+    nome: 'Sei Mais Que Você',
+    frase: 'Quiz diário de anime: 7 perguntas, 20 segundos cada. Quem sabe mais leva a coroa.',
+    descricao: 'Todo dia sai um desafio novo para cada anime, igual para todo mundo. Jogue sem cadastro e mande o link para os amigos tentarem bater o seu placar.',
+    status: 'publicado',
+    play: 'com.seimaisquevoce.app',
+    site: 'https://seimaisquevoce.com.br/',
+    privacidade: 'https://seimaisquevoce.com.br/privacidade',
+    exclusao: 'https://seimaisquevoce.com.br/excluir-conta',
+    email: 'contato@seimaisquevoce.com.br',
+    dados: 'Dá para jogar sem cadastro. A conta pode ser excluída pelo site.',
+    cor: { fundo: '#170F33', texto: '#FFFFFF', botao: '#FFB020', botaoTexto: '#170F33' },
+    letra: { fonte: 'Bricolage Grotesque', peso: 800 },
+    recursos: [
+      { titulo: 'Um desafio por dia', texto: '7 perguntas por anime, das fáceis às difíceis, com 4 alternativas.' },
+      { titulo: 'Desafie os amigos', texto: 'Quem abrir o seu link joga exatamente as mesmas perguntas.' },
+      { titulo: 'Ranking do dia', texto: 'Mais acertos primeiro. No empate, ganha quem respondeu mais rápido.' },
+      { titulo: 'Gabarito explicado', texto: 'Cada resposta vem com explicação. Achou um erro? Conteste ali mesmo.' },
+    ],
+    capturas: ['Escolha do anime do dia', 'Resultado com 5 acertos em 7', 'Perfil com a sequência de dias'],
+  },
+  {
+    slug: 'descenda',
+    nome: 'Descenda',
+    frase: 'A árvore genealógica da sua família, construída junto com ela.',
+    descricao: 'Comece por você, avance pelas gerações e convide os parentes para completar. Privado, gratuito e sem anúncios, direto no navegador.',
+    status: 'publicado',
+    site: 'https://descenda.com.br/',
+    privacidade: 'https://descenda.com.br/privacidade',
+    termos: 'https://descenda.com.br/termos',
+    email: 'descenda@gmail.com',
+    dados: 'Só vê a árvore quem você convidar. Os dados e a conta podem ser exportados ou excluídos em Minha conta.',
+    cor: { fundo: '#EFE7D3', texto: '#1F4038', botao: '#24564A', botaoTexto: '#FFFFFF' },
+    letra: { fonte: 'Lora', peso: 700 },
+    recursos: [
+      { titulo: 'A árvore é a tela', texto: 'Adicione pais, filhos e cônjuges a partir da própria visualização.' },
+      { titulo: 'Feita em família', texto: 'Convide por link e escolha quem edita e quem só vê.' },
+      { titulo: 'Linha da vida', texto: 'Nascimento, estudos, profissão e mudanças de cada pessoa, com fotos.' },
+      { titulo: 'Histórico com desfazer', texto: 'Toda alteração fica registrada e pode ser revertida.' },
+    ],
+    capturas: ['Árvore da família', 'Ficha com a linha da vida', 'Adicionar um parente', 'Compartilhar com a família', 'Histórico de alterações', 'Minhas árvores'],
+  },
+  {
+    slug: 'terco-contemplado',
+    nome: 'Terço Contemplado',
+    frase: 'Reze o Santo Terço guiado e aprenda a contemplar cada mistério.',
+    descricao: 'Do sinal da cruz à Salve-Rainha, uma oração de cada vez, com uma cena do Evangelho para meditar em cada Ave-Maria.',
+    status: 'em-breve',
+    play: 'com.tercocontemplado.app',
+    dados: 'Sem cadastro e sem internet. Suas intenções ficam só no seu celular.',
+    cor: { fundo: '#12296B', texto: '#FFFFFF', botao: '#E8C979', botaoTexto: '#13224A' },
+    letra: { fonte: 'Grenze Gotisch', peso: 600, escala: 1.18 },
+    recursos: [
+      { titulo: 'Três jeitos de rezar', texto: 'Aprendendo, acompanhando no seu terço de verdade ou só com as orações.' },
+      { titulo: 'Os 20 mistérios', texto: 'Passagem bíblica, resumo, fruto do mistério e dez cenas para cada um.' },
+      { titulo: 'O porquê de cada oração', texto: 'Uma explicação curta, do Creio à Ladainha de Nossa Senhora.' },
+      { titulo: 'Para rezar em paz', texto: 'Continua de onde parou, com letra ajustável e modo noturno.' },
+    ],
+    capturas: ['O terço de hoje', 'Escolha de como rezar', 'Uma Ave-Maria por vez', 'Mistério anunciado', 'Acompanhando no próprio terço', 'Cenas do Evangelho para cada Ave-Maria', 'Explicação da oração no modo noturno'],
+  },
+  {
+    slug: 'minha-garagem',
+    nome: 'Minha Garagem',
+    frase: 'Troca de óleo, revisões e gastos do carro, moto ou bike, com aviso na hora certa.',
+    descricao: 'Você registra o que foi feito e o app calcula quando cada serviço vence, pelo km e pela data.',
+    status: 'em-breve',
+    play: 'app.minhagaragem',
+    dados: 'Sem cadastro, sem internet e sem anúncios. Tudo fica só no seu celular.',
+    cor: { fundo: '#1B1D22', texto: '#FFFFFF', botao: '#F5A623', botaoTexto: '#1B1D22' },
+    letra: { fonte: 'Space Grotesk', peso: 700 },
+    recursos: [
+      { titulo: 'Lembretes por km e por tempo', texto: 'Intervalos sugeridos para carro, moto e bike, que você ajusta.' },
+      { titulo: 'Nota fiscal à mão', texto: 'Anexe a foto da nota em cada manutenção.' },
+      { titulo: 'Quanto custa', texto: 'Gastos dos últimos 6 meses, por tipo de serviço e por km rodado.' },
+      { titulo: 'Histórico completo', texto: 'Uma linha do tempo por veículo, útil também na hora de vender.' },
+    ],
+    capturas: ['Veículos na garagem', 'O que vence em cada veículo', 'Lembretes de manutenção', 'Gastos por período'],
+  },
+  {
+    slug: 'au-miau',
+    nome: 'Au Miau',
+    frase: 'Vacina, remédio e peso do cão, gato, hamster e jabuti, com aviso na hora certa.',
+    descricao: 'A carteira de cuidados do seu pet no celular: o app sugere as próximas datas e avisa antes de cada uma.',
+    status: 'em-breve',
+    play: 'br.com.aumiau.app',
+    dados: 'Sem cadastro e sem internet. Tudo fica só no seu celular, com backup em arquivo.',
+    cor: { fundo: '#A3EAD5', texto: '#12332B', botao: '#0F6B57', botaoTexto: '#FFFFFF' },
+    letra: { fonte: 'Fredoka', peso: 600, escala: 1.06 },
+    recursos: [
+      { titulo: 'Carteira de vacinas', texto: 'O app sugere a dose e a data da próxima. Você ajusta como o veterinário indicar.' },
+      { titulo: 'Remédio na hora', texto: 'De 8 em 8 horas, diário, semanal ou mensal, com aviso em cada dose.' },
+      { titulo: 'Agenda de todos os pets', texto: 'Vermífugo, banho, retorno e aniversário numa lista só.' },
+      { titulo: 'Peso com gráfico', texto: 'Em quilos ou em gramas, para acompanhar também os pequenos.' },
+    ],
+    capturas: ['Cuidados do pet na tela inicial', 'Ficha completa do pet', 'Agenda dos próximos cuidados', 'Cadastro de um novo pet'],
+  },
+  {
+    slug: 'eu-consigo',
+    nome: 'Eu Consigo!',
+    frase: 'Metas do dia, sonhos e humor no seu ritmo. Sem cobrança, com recomeço.',
+    descricao: 'Um lugar para cuidar de você, um passo de cada vez, com modo leve para os dias difíceis. É um apoio para o dia a dia e não substitui acompanhamento profissional.',
+    status: 'em-breve',
+    play: 'com.euconsigo.app',
+    dados: 'Sem cadastro e sem internet. Humor e anotações nunca saem do celular sem uma ação sua.',
+    cor: { fundo: '#1C6E33', texto: '#FFFFFF', botao: '#D3F2A5', botaoTexto: '#12421F' },
+    letra: { fonte: 'Quicksand', peso: 700, escala: 1.04 },
+    recursos: [
+      { titulo: 'Metas do seu tamanho', texto: 'Marcar, somar quantidade, somar tempo ou evitar algo, nos dias que você escolher.' },
+      { titulo: 'Modo leve', texto: 'Num dia pesado, o mínimo vira a meta, e cumprir o mínimo conta na sequência.' },
+      { titulo: 'Sonhos viram passos', texto: 'Coloque valor e prazo e veja quanto guardar por mês e por dia.' },
+      { titulo: 'Pote de vitórias', texto: 'Guarde o que você conseguiu, até as coisas pequenas, e releia quando precisar.' },
+    ],
+    capturas: ['Metas de hoje', 'Um sonho com valor e prazo', 'Pote de vitórias', 'Criar uma meta', 'Lista de metas'],
+  },
+];
+
+export const linkPlay = (app: App) =>
+  app.status === 'publicado' && app.play ? `https://play.google.com/store/apps/details?id=${app.play}` : undefined;
+
+/** Variáveis CSS para escrever o nome do app com a letra da marca. */
+export const estiloLetra = ({ letra }: App) =>
+  `--letra:'${letra.fonte}';--letra-peso:${letra.peso};--letra-escala:${letra.escala ?? 1}`;
+
+export const linkPrivacidade = (app: App) => app.privacidade ?? `/${app.slug}/privacidade/`;
+
+const imagens = import.meta.glob<{ default: ImageMetadata }>('../assets/apps/**/*.{webp,jpg}', { eager: true });
+
+export function imagem(slug: string, arquivo: string): ImageMetadata {
+  const achada = imagens[`../assets/apps/${slug}/${arquivo}`];
+  if (!achada) throw new Error(`Falta a imagem ${slug}/${arquivo} (rode scripts/importar-imagens.py)`);
+  return achada.default;
+}

@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <rect width="512" height="512" rx="96" fill="#0a0a0d"/>
+  <!-- golpe: faixa vermelha diagonal -->
+  <polygon points="356,28 486,28 160,484 30,484" fill="#e0142a"/>
+  <!-- H em itálico (mesma inclinação do golpe) -->
+  <g fill="#f4f2ed">
+    <polygon points="150,132 222,132 180,380 108,380"/>
+    <polygon points="306,132 378,132 336,380 264,380"/>
+    <polygon points="201,226 297,226 287,284 191,284"/>
+  </g>
+  <!-- corte de lâmina atravessando tudo -->
+  <polygon points="428,28 440,28 114,484 102,484" fill="#0a0a0d"/>
+</svg>

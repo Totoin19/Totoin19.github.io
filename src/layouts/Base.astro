@@ -1,0 +1,44 @@
+---
+import '@fontsource-variable/gabarito';
+import '@fontsource-variable/nunito';
+import '../styles/marcas.css';
+import '../styles/global.css';
+import { SITE } from '../../site.config.mjs';
+
+interface Props {
+  titulo: string;
+  descricao: string;
+  idioma?: string;
+  /** Caminho da imagem de compartilhamento. */
+  imagem?: string;
+  corTema?: string;
+  indexar?: boolean;
+  /** Versões da página em outros idiomas. */
+  alternativas?: { idioma: string; href: string }[];
+}
+const { titulo, descricao, idioma = 'pt-BR', imagem = '/compartilhar.png', corTema = '#0f1b2d', indexar = true, alternativas = [] } = Astro.props;
+const absoluta = (caminho: string) => new URL(caminho, SITE.url).href;
+---
+<!doctype html>
+<html lang={idioma}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{titulo}</title>
+    <meta name="description" content={descricao} />
+    <meta name="theme-color" content={corTema} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    {indexar ? <link rel="canonical" href={absoluta(Astro.url.pathname)} /> : <meta name="robots" content="noindex" />}
+    {alternativas.map((a) => <link rel="alternate" hreflang={a.idioma} href={absoluta(a.href)} />)}
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={titulo} />
+    <meta property="og:description" content={descricao} />
+    <meta property="og:url" content={absoluta(Astro.url.pathname)} />
+    <meta property="og:image" content={absoluta(imagem)} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <slot name="head" />
+  </head>
+  <body>
+    <slot />
+  </body>
+</html>
