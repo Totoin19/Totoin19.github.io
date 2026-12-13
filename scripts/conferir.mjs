@@ -13,6 +13,9 @@ const OBRIGATORIOS = [
   'minha-garagem/privacidade/index.html',
   'terco-contemplado/privacidade/index.html',
   'desfumaca/privacidade/index.html',
+  'desfumaca/privacidade/es/index.html',
+  'desfumaca/privacidade/en/index.html',
+  'desfumaca/privacidade/fr/index.html',
   '404.html',
 ];
 const erros = OBRIGATORIOS.filter((p) => !existsSync(join(DIST, p))).map((p) => `falta ${p}`);

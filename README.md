@@ -32,7 +32,7 @@ Os mesmos endereços em `totoin19.github.io` precisam continuar no ar **mesmo de
 
 > Antes do primeiro push desta versão: GitHub → Settings → Pages → Source: **GitHub Actions**. Sem isso o Pages serve o código-fonte e as políticas saem do ar.
 
-O Desfumaça ainda abre `totoin19.github.io/desfumaca-privacy/` (outro repositório). Enquanto ele existir, mudança na política do Desfumaça vai nos dois lugares.
+O Desfumaça até a versão 2.4.0 abre `totoin19.github.io/desfumaca-privacy/`. Esse outro repositório só redireciona para `/desfumaca/privacidade/`: não apague. O texto da política se muda só aqui.
 
 ## Colocar no servidor (uma vez)
 
