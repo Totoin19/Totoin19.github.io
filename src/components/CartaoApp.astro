@@ -1,23 +1,29 @@
 ---
 import { Image } from 'astro:assets';
-import { estiloLetra, imagem, type App } from '../data/apps';
+import { borrao } from '../data/borrao';
+import { estiloApp, imagem, linkPlay, type App } from '../data/apps';
 interface Props { app: App }
 const { app } = Astro.props;
+const play = linkPlay(app);
+// O botão só existe quando o destino existe: loja, site ou nada.
+const destino = play ? { href: play, texto: 'Baixar na Google Play' }
+  : app.status === 'publicado' && app.site ? { href: app.site, texto: 'Abrir o site' } : undefined;
 ---
-<li style={`--fundo:${app.cor.fundo};--cor:${app.cor.texto};${estiloLetra(app)}`}>
+<li style={estiloApp(app)}>
   <div class="texto">
     <Image src={imagem(app.slug, 'icone.webp')} alt="" width={56} height={56} densities={[1, 2]} />
     <h3><a href={`/${app.slug}/`}>{app.nome}</a></h3>
     <p>{app.frase}</p>
+    {destino && <a class="baixar" href={destino.href} aria-label={`${destino.texto}: ${app.nome}`}>{destino.texto}</a>}
   </div>
-  <div class="tela"><Image src={imagem(app.slug, 'tela.webp')} alt="" widths={[240, 480]} sizes="240px" /></div>
+  <div class="tela"><Image src={imagem(app.slug, 'tela.webp')} alt="" widths={[240, 480]} sizes="240px" style={await borrao(app.slug)} /></div>
 </li>
 <style>
   li {
-    position: relative; display: grid; grid-template-columns: minmax(0, 1fr) 42%; gap: 16px; overflow: hidden;
+    position: relative; display: grid; grid-template-columns: minmax(0, 1fr) 40%; gap: 16px; overflow: hidden;
     min-height: 270px; border-radius: 28px; background: var(--fundo); color: var(--cor);
   }
-  .texto { padding: 24px 0 24px 22px; }
+  .texto { display: flex; flex-direction: column; align-items: flex-start; padding: 24px 0 24px 22px; }
   .texto img { border-radius: 14px; box-shadow: 0 2px 8px rgb(10 14 22 / 0.14); }
   h3 {
     margin: 16px 0 8px; font-family: var(--letra), var(--titulo); font-weight: var(--letra-peso);
@@ -29,12 +35,25 @@ const { app } = Astro.props;
   h3 a:focus-visible { outline: none; }
   h3 a:focus-visible::after { outline: 4px solid var(--cor); outline-offset: -8px; }
   p { font-size: 1.04rem; font-weight: 600; line-height: 1.42; }
+  .baixar {
+    position: relative; z-index: 1; display: inline-flex; align-items: center; min-height: 46px; margin-top: auto; padding: 8px 18px;
+    border-radius: 23px; background: var(--botao); color: var(--botao-texto); font-weight: 800; line-height: 1.2; text-align: center; text-decoration: none;
+  }
+  p:has(+ .baixar) { margin-bottom: 18px; }
+  .baixar:hover { filter: brightness(1.07); }
+  .baixar:focus-visible { outline-color: var(--cor); }
   .tela { position: relative; margin-right: 20px; }
   .tela img {
     position: absolute; top: 28px; left: 0; width: 100%; border-radius: 18px;
     box-shadow: 0 0 0 4px rgb(10 14 22 / 0.88), 0 18px 36px rgb(10 14 22 / 0.28); transition: transform 0.25s ease-out;
   }
   li:hover .tela img { transform: translateY(-8px); }
-  @media (min-width: 600px) { li { min-height: 330px; } .texto { padding: 30px 0 30px 30px; } .tela { margin-right: 30px; } }
-  @media (min-width: 900px) and (max-width: 1060px) { li { min-height: 350px; } }
+  @media (max-width: 359px) {
+    li { gap: 12px; }
+    .texto { padding-left: 18px; }
+    .tela { margin-right: 14px; }
+    h3 { font-size: calc(1.3rem * var(--letra-escala)); }
+    .baixar { padding-inline: 14px; font-size: 0.95rem; }
+  }
+  @media (min-width: 600px) { li { min-height: 340px; } .texto { padding: 30px 0 30px 30px; } .tela { margin-right: 30px; } }
 </style>

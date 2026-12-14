@@ -60,7 +60,7 @@ export const apps: App[] = [
     exclusao: 'https://meudengo.app.br/excluir-conta',
     email: 'conttatomeudengo@gmail.com',
     dados: 'O que vocês trocam fica só entre vocês dois. A conta pode ser excluída no app ou pelo site.',
-    cor: { fundo: '#D42B53', texto: '#FFFFFF', botao: '#FFFFFF', botaoTexto: '#A3153A' },
+    cor: { fundo: '#C6244B', texto: '#FFFFFF', botao: '#FFFFFF', botaoTexto: '#A3153A' },
     letra: { fonte: 'Baloo 2', peso: 700, escala: 1.08 },
     recursos: [
       { titulo: 'Vocês na tela inicial', texto: 'O widget mostra a foto e os dias juntos. Um toque nele manda um beijo na hora.' },
@@ -191,8 +191,12 @@ export const linkPlay = (app: App) =>
   app.status === 'publicado' && app.play ? `https://play.google.com/store/apps/details?id=${app.play}` : undefined;
 
 /** Variáveis CSS para escrever o nome do app com a letra da marca. */
-export const estiloLetra = ({ letra }: App) =>
+const estiloLetra = ({ letra }: App) =>
   `--letra:'${letra.fonte}';--letra-peso:${letra.peso};--letra-escala:${letra.escala ?? 1}`;
+
+/** Cores e letra do app como variáveis CSS. */
+export const estiloApp = (app: App) =>
+  `--fundo:${app.cor.fundo};--cor:${app.cor.texto};--botao:${app.cor.botao};--botao-texto:${app.cor.botaoTexto};${estiloLetra(app)}`;
 
 export const linkPrivacidade = (app: App) => app.privacidade ?? `/${app.slug}/privacidade/`;
 

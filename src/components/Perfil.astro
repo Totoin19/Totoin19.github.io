@@ -1,0 +1,23 @@
+---
+// Foto redonda + @ do Instagram. A foto é src/assets/perfil.jpg (quadrada); sem ela, aparecem as iniciais.
+import { Image } from 'astro:assets';
+import { SITE } from '../../site.config.mjs';
+
+const [foto] = Object.values(import.meta.glob<{ default: ImageMetadata }>('../assets/perfil.{jpg,jpeg,png,webp}', { eager: true }));
+if (!foto) console.warn('Sem foto de perfil: salve em src/assets/perfil.jpg');
+const iniciais = SITE.marca.split(' ').map((p) => p[0]).join('');
+---
+<a class="perfil" href={`https://instagram.com/${SITE.instagram}`}>
+  {foto
+    ? <Image src={foto.default} alt={`Foto de ${SITE.marca}`} width={56} height={56} densities={[1, 2, 3]} loading="eager" />
+    : <span class="iniciais" data-pendente="foto" aria-hidden="true">{iniciais}</span>}
+  <span><strong>@{SITE.instagram}</strong><small>no Instagram</small></span>
+</a>
+<style>
+  .perfil { display: inline-flex; align-items: center; gap: 14px; margin: 0 0 22px 5px; text-decoration: none; line-height: 1.25; }
+  .perfil img, .iniciais { width: 56px; height: 56px; border-radius: 50%; object-fit: cover; box-shadow: 0 0 0 3px var(--tinta), 0 0 0 5px var(--menta); }
+  .iniciais { display: grid; place-items: center; background: var(--tinta-2); color: var(--menta); font-family: var(--titulo); font-weight: 800; font-size: 1.35rem; }
+  strong { display: block; font-weight: 800; }
+  small { display: block; font-size: 0.92rem; color: #b8c3d6; }
+  .perfil:hover strong { text-decoration: underline; text-underline-offset: 4px; }
+</style>

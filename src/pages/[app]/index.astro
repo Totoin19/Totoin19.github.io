@@ -4,16 +4,18 @@ import Base from '../../layouts/Base.astro';
 import Topo from '../../components/Topo.astro';
 import Rodape from '../../components/Rodape.astro';
 import { SITE } from '../../../site.config.mjs';
-import { apps, estiloLetra, imagem, linkPlay, linkPrivacidade, type App } from '../../data/apps';
+import { borrao } from '../../data/borrao';
+import { apps, estiloApp, imagem, linkPlay, linkPrivacidade, type App } from '../../data/apps';
 
 export const getStaticPaths = () => apps.map((app) => ({ params: { app: app.slug }, props: { app } }));
 const { app } = Astro.props as { app: App };
 const play = linkPlay(app);
 const email = app.email ?? SITE.email;
+const avisar = `mailto:${email}?subject=${encodeURIComponent(`Quero saber quando o ${app.nome} sair`)}&body=${encodeURIComponent(`Oi! Me avise quando o ${app.nome} estiver na Google Play.`)}`;
 const capa = await getImage({ src: imagem(app.slug, 'capa.jpg'), format: 'jpg', width: 1024 });
 ---
-<Base titulo={`${app.nome} · ${SITE.nome}`} descricao={app.frase} imagem={capa.src} corTema={app.cor.fundo}>
-  <div style={`--fundo:${app.cor.fundo};--cor:${app.cor.texto};--botao:${app.cor.botao};--botao-texto:${app.cor.botaoTexto};${estiloLetra(app)}`}>
+<Base titulo={`${app.nome} · ${SITE.marca}`} descricao={app.frase} imagem={capa.src} corTema={app.cor.fundo}>
+  <div style={estiloApp(app)}>
     <header>
       <Topo />
       <div class="faixa abertura">
@@ -25,11 +27,12 @@ const capa = await getImage({ src: imagem(app.slug, 'capa.jpg'), format: 'jpg', 
           <div class="acoes">
             {play && <a class="botao cheio" href={play}>Baixar na Google Play</a>}
             {app.site && <a class:list={['botao', play ? 'contorno' : 'cheio']} href={app.site}>Abrir o site</a>}
-            {app.status === 'em-breve' && <p class="breve">Em breve na Google Play</p>}
+            {app.status === 'em-breve' && <a class="botao cheio" href={avisar}>Avisar no lançamento</a>}
           </div>
+          {app.status === 'em-breve' && <p class="breve">Em breve na Google Play. Toque no botão, envie o e-mail pronto e eu respondo quando o app sair.</p>}
         </div>
         <div class="tela">
-          <Image src={imagem(app.slug, 'tela.webp')} alt={`Tela do ${app.nome}: ${app.capturas[0]}`} widths={[300, 600]} sizes="300px" loading="eager" />
+          <Image src={imagem(app.slug, 'tela.webp')} alt={`Tela do ${app.nome}: ${app.capturas[0]}`} widths={[300, 600]} sizes="300px" priority style={await borrao(app.slug)} />
         </div>
       </div>
     </header>
@@ -84,7 +87,7 @@ const capa = await getImage({ src: imagem(app.slug, 'capa.jpg'), format: 'jpg', 
   .abertura .frase { font-size: clamp(1.15rem, 4vw, 1.35rem); font-weight: 700; line-height: 1.35; }
   .acoes { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
   .cheio { background: var(--botao); color: var(--botao-texto); }
-  .abertura .breve { margin: 0; font-weight: 600; padding: 11px 20px; border-radius: 999px; border: 1.5px dashed currentColor; }
+  .abertura .breve { font-size: 0.98rem; max-width: 28rem; }
   .tela { justify-self: center; width: min(72%, 290px); height: 380px; }
   .tela img { width: 100%; border-radius: 26px; box-shadow: 0 0 0 6px rgb(10 14 22 / 0.9), 0 24px 50px rgb(10 14 22 / 0.3); }
 
@@ -105,7 +108,7 @@ const capa = await getImage({ src: imagem(app.slug, 'capa.jpg'), format: 'jpg', 
   .ajuda { display: grid; gap: 40px; }
   .ajuda p { margin-top: 10px; color: #33415a; max-width: 32rem; }
   .ajuda ul { margin-top: 10px; }
-  .ajuda a { display: inline-block; padding-block: 7px; color: var(--menta-tinta); font-weight: 600; text-underline-offset: 4px; overflow-wrap: anywhere; }
+  .ajuda a { display: inline-block; padding-block: 10px; color: var(--menta-tinta); font-weight: 600; text-underline-offset: 4px; overflow-wrap: anywhere; }
 
   @media (min-width: 640px) { .recursos { grid-template-columns: 1fr 1fr; } .ajuda { grid-template-columns: 1fr 1fr; gap: 48px; } }
   @media (min-width: 860px) {

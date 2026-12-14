@@ -1,0 +1,48 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import Topo from '../components/Topo.astro';
+import Rodape from '../components/Rodape.astro';
+import { SITE } from '../../site.config.mjs';
+import { apps, imagem, linkPrivacidade } from '../data/apps';
+---
+<Base titulo={`Políticas de privacidade · ${SITE.marca}`} descricao={`As políticas de privacidade de todos os apps de ${SITE.marca}, num lugar só.`}>
+  <header class="escuro">
+    <Topo />
+    <div class="faixa">
+      <h1>Políticas de privacidade</h1>
+      <p>Cada app tem a sua. Escolha o app para ler como ele trata os seus dados.</p>
+    </div>
+  </header>
+  <main class="faixa">
+    <ul>
+      {apps.map((app) => (
+        <li>
+          <Image src={imagem(app.slug, 'icone.webp')} alt="" width={56} height={56} densities={[1, 2]} />
+          <div>
+            <h2><a href={linkPrivacidade(app)}>{app.nome}</a></h2>
+            <p>{app.dados}</p>
+            {app.exclusao && <a class="excluir" href={app.exclusao}>Excluir minha conta</a>}
+          </div>
+        </li>
+      ))}
+    </ul>
+  </main>
+  <Rodape />
+</Base>
+<style>
+  header { background: var(--tinta); color: #fff; padding-bottom: 48px; }
+  h1 { font-size: clamp(2.1rem, 8vw, 3.4rem); margin-top: 28px; }
+  header p { margin-top: 14px; color: #c3cddd; font-size: 1.1rem; }
+  main { padding-block: 28px 72px; }
+  ul { display: grid; gap: 0 64px; }
+  li { position: relative; display: flex; gap: 18px; align-items: flex-start; padding-block: 24px; border-bottom: 1px solid var(--linha); }
+  li img { flex: none; border-radius: 14px; box-shadow: 0 2px 8px rgb(10 14 22 / 0.14); }
+  h2 { font-size: 1.3rem; }
+  h2 a { text-decoration: none; }
+  h2 a::after { content: ''; position: absolute; inset: 0; }
+  li:hover h2 a { text-decoration: underline; text-underline-offset: 4px; }
+  li p { margin-top: 4px; color: var(--apagado); }
+  .excluir { position: relative; z-index: 1; display: inline-block; padding-block: 10px; color: var(--menta-tinta); font-weight: 700; text-underline-offset: 4px; }
+  @media (min-width: 900px) { ul { grid-template-columns: 1fr 1fr; } }
+</style>

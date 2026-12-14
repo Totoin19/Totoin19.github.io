@@ -2,6 +2,7 @@
 import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import Topo from '../components/Topo.astro';
+import Perfil from '../components/Perfil.astro';
 import Rodape from '../components/Rodape.astro';
 import CartaoApp from '../components/CartaoApp.astro';
 import { SITE } from '../../site.config.mjs';
@@ -19,12 +20,12 @@ const tecnologias = [
   { nome: 'Dados e servidor', itens: ['PostgreSQL', 'Linux', 'Apache', 'Firebase'], texto: 'Do modelo do banco ao servidor no ar, com notificações push.' },
 ];
 const dadosPessoa = {
-  '@context': 'https://schema.org', '@type': 'Person', name: SITE.nome, url: SITE.url,
-  jobTitle: 'Desenvolvedor de apps', sameAs: [SITE.github],
+  '@context': 'https://schema.org', '@type': 'Person', name: SITE.marca, url: SITE.url,
+  jobTitle: 'Desenvolvedor de apps', sameAs: [`https://instagram.com/${SITE.instagram}`],
 };
 ---
 <Base
-  titulo={`${SITE.nome} · Apps Android`}
+  titulo={`${SITE.marca} · Apps Android`}
   descricao="Apps Android simples, bonitos e rápidos, feitos do servidor à tela do celular."
 >
   <script is:inline slot="head" type="application/ld+json" set:html={JSON.stringify(dadosPessoa)} />
@@ -33,18 +34,22 @@ const dadosPessoa = {
     <Topo />
     <div class="faixa abertura">
       <div>
+        <Perfil />
         <h1>Apps que cabem no dia a dia.</h1>
         <p>Simples, bonitos e rápidos. Feitos do começo ao fim: a ideia, o servidor e a tela do celular.</p>
         <div class="acoes">
-          <a class="botao principal" href={`mailto:${SITE.email}`}>Falar comigo</a>
-          <a class="botao contorno" href={SITE.github}>GitHub</a>
+          <a class="botao principal" href="#apps">Ver os apps</a>
+          <a class="botao contorno" href={`mailto:${SITE.email}`}>Falar comigo</a>
         </div>
       </div>
       <ul class="icones" aria-label="Atalhos para os apps">
         {apps.map((app) => (
           <li>
-            <a href={`/${app.slug}/`}>
-              <Image src={imagem(app.slug, 'icone.webp')} alt="" width={80} height={80} densities={[1, 2]} loading="eager" />
+            <a href={`/${app.slug}/`} class:list={{ breve: app.status === 'em-breve' }}>
+              <span class="icone">
+                <Image src={imagem(app.slug, 'icone.webp')} alt="" width={80} height={80} densities={[1, 2]} loading="eager" />
+                {app.status === 'em-breve' && <span class="selo">em breve</span>}
+              </span>
               <span>{app.nome}</span>
             </a>
           </li>
@@ -86,9 +91,13 @@ const dadosPessoa = {
   .acoes { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
   .principal { background: var(--menta); color: var(--tinta); }
   .icones { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 22px 10px; }
-  .icones a { display: grid; justify-items: center; gap: 9px; text-decoration: none; text-align: center; font-size: 0.84rem; font-weight: 700; line-height: 1.2; color: #dbe3ef; }
-  .icones img { width: min(100%, 72px); border-radius: 23%; transition: transform 0.2s ease-out; }
-  .icones a:hover img { transform: scale(1.07); }
+  .icones a { display: grid; grid-template-columns: minmax(0, 1fr); justify-items: center; gap: 12px; text-decoration: none; text-align: center; font-size: 0.84rem; font-weight: 700; line-height: 1.2; color: #dbe3ef; }
+  .icones { align-items: start; }
+  .icone { position: relative; width: min(100%, 72px); transition: transform 0.2s ease-out; }
+  .icones img { width: 100%; border-radius: 23%; }
+  .breve img { opacity: 0.5; }
+  .selo { position: absolute; left: 50%; bottom: -7px; translate: -50%; padding: 2px 8px; border-radius: 99px; background: #fff; color: var(--tinta); font-size: 0.72rem; font-weight: 800; line-height: 1.35; white-space: nowrap; }
+  .icones a:hover .icone { transform: scale(1.07); }
 
   main { padding-bottom: 80px; }
   section { padding-top: 64px; scroll-margin-top: 8px; }
@@ -103,6 +112,7 @@ const dadosPessoa = {
   .tecnologias p { margin-top: 6px; color: var(--apagado); }
   .tecnologias .itens { font-family: var(--titulo); font-weight: 700; font-size: clamp(1.4rem, 5vw, 1.75rem); line-height: 1.2; letter-spacing: -0.005em; color: var(--tinta); }
 
+  @media (max-width: 359px) { .icones { gap: 20px 6px; } .icones a { font-size: 0.72rem; } .selo { padding-inline: 6px; font-size: 0.66rem; } }
   @media (min-width: 480px) { .icones a { font-size: 0.95rem; } }
   @media (min-width: 900px) {
     .abertura { grid-template-columns: 1.15fr 1fr; gap: 64px; padding-block: 64px 96px; }
