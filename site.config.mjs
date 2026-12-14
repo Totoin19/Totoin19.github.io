@@ -6,5 +6,5 @@ export const SITE = {
   /** Nome completo, só no rodapé (e no texto das políticas). */
   nome: 'Divino Antonio de Lima',
   email: 'faiscatekken5@gmail.com',
-  instagram: 'totoinh.lima',
+  instagram: 'totoin.lima',
 };
