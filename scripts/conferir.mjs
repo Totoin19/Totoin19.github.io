@@ -14,6 +14,7 @@ const OBRIGATORIOS = [
   'minha-garagem/privacidade/index.html',
   'terco-contemplado/privacidade/index.html',
   'tabuada-turbo/privacidade/index.html',
+  'carrinho-certo/privacidade/index.html',
   'desfumaca/privacidade/index.html',
   'desfumaca/privacidade/es/index.html',
   'desfumaca/privacidade/en/index.html',

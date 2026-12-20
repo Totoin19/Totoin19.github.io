@@ -36,6 +36,10 @@ APPS = {
         pasta='tabuada-turbo/loja', icone='play/icone-512.png', capa='play/destaque.png',
         tela=('capturas/inicio.png', (0, 90, 1080, 2210)),
         capturas=[f'play/{n}.png' for n in ('01-inicio', '02-jogo-acerto', '03-resultado', '04-modos', '05-progresso', '06-hangar', '07-medalhas')]),
+    'carrinho-certo': dict(
+        pasta='carrinho-certo/store-assets', icone='icone-512.png', capa='destaque.png',
+        tela=('prints-celular/01-lista.png', (0, 90, 1080, 2214)),
+        capturas=[f'prints-celular/{n}.png' for n in ('01-lista', '02-colar', '03-finalizar', '04-historico', '05-item')]),
     'terco-contemplado': dict(
         pasta='terco-contemplado/store-assets', icone='icone-play-512.png', capa='grafico-de-recursos.png',
         tela=('screenshots/01.png', (203, 390, 877, 1807)),
