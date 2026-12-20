@@ -32,6 +32,10 @@ APPS = {
         pasta='descenda/play-store', icone='icone-512.png', capa='imagem-destaque-1024x500.png',
         tela=('1-arvore.png', None),
         capturas=[f'{n}.png' for n in ('1-arvore', '2-ficha-da-pessoa', '3-adicionar-parente', '4-compartilhar', '5-historico', '6-minhas-arvores')]),
+    'tabuada-turbo': dict(
+        pasta='tabuada-turbo/loja', icone='play/icone-512.png', capa='play/destaque.png',
+        tela=('capturas/inicio.png', (0, 90, 1080, 2210)),
+        capturas=[f'play/{n}.png' for n in ('01-inicio', '02-jogo-acerto', '03-resultado', '04-modos', '05-progresso', '06-hangar', '07-medalhas')]),
     'terco-contemplado': dict(
         pasta='terco-contemplado/store-assets', icone='icone-play-512.png', capa='grafico-de-recursos.png',
         tela=('screenshots/01.png', (203, 390, 877, 1807)),
