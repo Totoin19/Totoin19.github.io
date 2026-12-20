@@ -37,9 +37,13 @@ APPS = {
         tela=('capturas/inicio.png', (0, 90, 1080, 2210)),
         capturas=[f'play/{n}.png' for n in ('01-inicio', '02-jogo-acerto', '03-resultado', '04-modos', '05-progresso', '06-hangar', '07-medalhas')]),
     'carrinho-certo': dict(
-        pasta='carrinho-certo/store-assets', icone='icone-512.png', capa='destaque.png',
-        tela=('prints-celular/01-lista.png', (0, 90, 1080, 2214)),
-        capturas=[f'prints-celular/{n}.png' for n in ('01-lista', '02-colar', '03-finalizar', '04-historico', '05-item')]),
+        pasta='carrinho-certo/store-assets', icone='play/icone-512.png', capa='play/destaque.png',
+        tela=('capturas/lista.png', (0, 90, 1080, 2214)),
+        capturas=[f'play/{n}.png' for n in ('01-lista', '02-item', '03-colar', '04-finalizar', '05-historico', '06-inicio')]),
+    'qr-na-mao': dict(
+        pasta='qr-na-mao/store-assets', icone='play/icone-512.png', capa='play/destaque.png',
+        tela=('capturas/pix.png', (0, 90, 1080, 2214)),
+        capturas=[f'play/{n}.png' for n in ('01-pix', '02-link', '03-ler', '04-boleto', '05-criar', '06-wifi', '07-historico')]),
     'terco-contemplado': dict(
         pasta='terco-contemplado/store-assets', icone='icone-play-512.png', capa='grafico-de-recursos.png',
         tela=('screenshots/01.png', (203, 390, 877, 1807)),
