@@ -44,6 +44,10 @@ APPS = {
         pasta='qr-na-mao/store-assets', icone='play/icone-512.png', capa='play/destaque.png',
         tela=('capturas/pix.png', (0, 90, 1080, 2214)),
         capturas=[f'play/{n}.png' for n in ('01-pix', '02-link', '03-ler', '04-boleto', '05-criar', '06-wifi', '07-historico')]),
+    'imperio-da-oficina': dict(
+        pasta='imperio-da-oficina/store-assets', icone='play/icone-512.png', capa='play/destaque.png',
+        tela=('capturas/oficina.png', (0, 90, 1080, 2214)),
+        capturas=[f'play/{n}.png' for n in ('01-oficina', '02-melhorias', '03-imperio', '04-volta', '05-dias')]),
     'terco-contemplado': dict(
         pasta='terco-contemplado/store-assets', icone='icone-play-512.png', capa='grafico-de-recursos.png',
         tela=('screenshots/01.png', (203, 390, 877, 1807)),
