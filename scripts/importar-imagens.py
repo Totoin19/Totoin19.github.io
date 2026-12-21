@@ -48,6 +48,10 @@ APPS = {
         pasta='imperio-da-oficina/store-assets', icone='play/icone-512.png', capa='play/destaque.png',
         tela=('capturas/oficina.png', (0, 90, 1080, 2214)),
         capturas=[f'play/{n}.png' for n in ('01-oficina', '02-melhorias', '03-imperio', '04-volta', '05-dias')]),
+    'truco-certo': dict(
+        pasta='truco-certo/store-assets', icone='play/icone-512.png', capa='play/destaque.png',
+        tela=('capturas/placar.png', (0, 90, 1080, 2214)),
+        capturas=[f'play/{n}.png' for n in ('01-placar', '02-onze', '03-vitoria', '04-virado', '05-gaucho', '06-nova', '07-historico')]),
     'terco-contemplado': dict(
         pasta='terco-contemplado/store-assets', icone='icone-play-512.png', capa='grafico-de-recursos.png',
         tela=('screenshots/01.png', (203, 390, 877, 1807)),

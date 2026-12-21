@@ -16,6 +16,7 @@ const OBRIGATORIOS = [
   'tabuada-turbo/privacidade/index.html',
   'carrinho-certo/privacidade/index.html',
   'qr-na-mao/privacidade/index.html',
+  'truco-certo/privacidade/index.html',
   'desfumaca/privacidade/index.html',
   'desfumaca/privacidade/es/index.html',
   'desfumaca/privacidade/en/index.html',
