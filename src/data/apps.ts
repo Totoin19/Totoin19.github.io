@@ -246,7 +246,7 @@ export const apps: App[] = [
     descricao: 'Você registra o que foi feito e o app calcula quando cada serviço vence, pelo km e pela data.',
     status: 'em-breve',
     play: 'app.minhagaragem',
-    dados: 'Sem cadastro, sem internet e sem anúncios. Tudo fica só no seu celular.',
+    dados: 'Sem cadastro. Seus veículos e manutenções ficam só no seu celular.',
     cor: { fundo: '#1B1D22', texto: '#FFFFFF', botao: '#F5A623', botaoTexto: '#1B1D22' },
     letra: { fonte: 'Space Grotesk', peso: 700 },
     recursos: [
@@ -264,7 +264,7 @@ export const apps: App[] = [
     descricao: 'A carteira de cuidados do seu pet no celular: o app sugere as próximas datas e avisa antes de cada uma.',
     status: 'em-breve',
     play: 'br.com.aumiau.app',
-    dados: 'Sem cadastro e sem internet. Tudo fica só no seu celular, com backup em arquivo.',
+    dados: 'Sem cadastro. Os dados dos seus pets ficam só no seu celular, com backup em arquivo.',
     cor: { fundo: '#A3EAD5', texto: '#12332B', botao: '#0F6B57', botaoTexto: '#FFFFFF' },
     letra: { fonte: 'Fredoka', peso: 600, escala: 1.06 },
     recursos: [
@@ -282,7 +282,7 @@ export const apps: App[] = [
     descricao: 'Um lugar para cuidar de você, um passo de cada vez, com modo leve para os dias difíceis. É um apoio para o dia a dia e não substitui acompanhamento profissional.',
     status: 'em-breve',
     play: 'com.euconsigo.app',
-    dados: 'Sem cadastro e sem internet. Humor e anotações nunca saem do celular sem uma ação sua.',
+    dados: 'Sem cadastro. Humor e anotações nunca saem do celular sem uma ação sua.',
     cor: { fundo: '#1C6E33', texto: '#FFFFFF', botao: '#D3F2A5', botaoTexto: '#12421F' },
     letra: { fonte: 'Quicksand', peso: 700, escala: 1.04 },
     recursos: [
