@@ -293,6 +293,24 @@ export const apps: App[] = [
     ],
     capturas: ['Metas de hoje', 'Um sonho com valor e prazo', 'Pote de vitórias', 'Criar uma meta', 'Lista de metas'],
   },
+  {
+    slug: 'afinadinho',
+    nome: 'Afinadinho',
+    frase: 'Afinador de violão, guitarra e baixo, com passo a passo para quem está começando.',
+    descricao: 'Toque a corda e veja na hora se precisa apertar ou soltar. O app reconhece a corda sozinho, mostra qual afinar agora e marca as prontas em verde.',
+    status: 'em-breve',
+    play: 'com.afinadinho.app',
+    dados: 'Sem cadastro. O som é analisado só no celular e nunca é gravado.',
+    cor: { fundo: '#0F1418', texto: '#F2F5F7', botao: '#4ADE80', botaoTexto: '#0B1410' },
+    letra: { fonte: 'Space Grotesk', peso: 700 },
+    recursos: [
+      { titulo: 'Aperte ou solte', texto: 'Sem termos difíceis: o ponteiro fica verde quando a corda está afinada.' },
+      { titulo: 'Passo a passo', texto: 'Da 6ª à 1ª corda, com as cordas desenhadas da mais grossa à mais fina.' },
+      { titulo: 'Violão, guitarra e baixo', texto: 'Afinações Padrão, Drop D e Meio tom abaixo, e o modo Cromático para qualquer nota.' },
+      { titulo: 'Microfone só no celular', texto: 'O som nunca é gravado nem enviado, e o microfone só liga com o afinador aberto.' },
+    ],
+    capturas: ['Todas as cordas afinadas', 'Aperte a corda: a 6ª está grave', 'Corda afinada fica verde', 'Solte a corda: a 5ª está aguda', 'Modo Cromático', 'Ajustes'],
+  },
 ];
 
 export const linkPlay = (app: App) =>

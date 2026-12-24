@@ -68,6 +68,11 @@ APPS = {
         pasta='euconsigo/play-store', icone='icone-512.png', capa='imagem-destaque-1024x500.png',
         tela=('screenshots/01.png', None),
         capturas=[f'screenshots/0{n}.png' for n in range(1, 6)]),
+    'afinadinho': dict(
+        pasta='afinadinho/store-assets', icone='play/icone-512.png', capa='play/destaque.png',
+        # sem a barra de status e sem os banners de anúncio de teste
+        tela=('capturas/pronto.png', (0, 250, 1080, 2050)),
+        capturas=[f'play/{n}.png' for n in ('01-pronto', '02-aperte', '03-afinado', '04-solte', '05-cromatico', '06-ajustes')]),
 }
 
 
