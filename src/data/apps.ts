@@ -311,6 +311,24 @@ export const apps: App[] = [
     ],
     capturas: ['Todas as cordas afinadas', 'Aperte a corda: a 6ª está grave', 'Corda afinada fica verde', 'Solte a corda: a 5ª está aguda', 'Modo Cromático', 'Ajustes'],
   },
+  {
+    slug: 'pe-na-estrada',
+    nome: 'Pé na Estrada',
+    frase: 'Gastos, abastecimentos e consumo da sua viagem de moto, tudo offline.',
+    descricao: 'Anote a viagem do começo ao fim: abastecimentos, pedágio, comida e pousada. No fim, o app mostra quanto custou, quantos km você rodou e quanto a moto fez por litro.',
+    status: 'em-breve',
+    play: 'com.penaestrada.app',
+    dados: 'Sem cadastro e sem localização. As viagens ficam só no celular.',
+    cor: { fundo: '#FFF1E6', texto: '#2B1D14', botao: '#FF6B2C', botaoTexto: '#2B1D14' },
+    letra: { fonte: 'Baloo 2', peso: 700 },
+    recursos: [
+      { titulo: 'Abastecimento sem conta', texto: 'Digite dois dos três (litros, valor ou preço) e o app calcula o resto, até o consumo do trecho.' },
+      { titulo: 'Gastos em dois toques', texto: 'Pedágio, comida, pousada, oficina e passeios, com orçamento e divisão por pessoa.' },
+      { titulo: 'Resumo e cartão', texto: 'Total, custo por km e por dia, e um cartão da viagem pro Stories ou pro Feed.' },
+      { titulo: 'Funciona no meio do nada', texto: 'Sem internet, sem cadastro e sem localização. Backup grátis quando você quiser.' },
+    ],
+    capturas: ['Início com a viagem rolando', 'Abastecimento com o preço calculado', 'Quanto já foi na viagem', 'Anotar um gasto', 'Resumo da viagem', 'Cartão da viagem', 'Histórico de viagens'],
+  },
 ];
 
 export const linkPlay = (app: App) =>

@@ -73,6 +73,11 @@ APPS = {
         # sem a barra de status e sem os banners de anúncio de teste
         tela=('capturas/pronto.png', (0, 250, 1080, 2050)),
         capturas=[f'play/{n}.png' for n in ('01-pronto', '02-aperte', '03-afinado', '04-solte', '05-cromatico', '06-ajustes')]),
+    'pe-na-estrada': dict(
+        pasta='pe-na-estrada/store-assets', icone='play/icone-512.png', capa='play/destaque.png',
+        # sem a barra de status e sem o banner de anúncio de teste
+        tela=('capturas/inicio.png', (0, 90, 1080, 2080)),
+        capturas=[f'play/{n}.png' for n in ('01-inicio', '02-abastecer', '03-ativa', '04-gasto', '05-resumo', '06-cartao', '07-historico')]),
 }
 
 
