@@ -97,7 +97,7 @@ export const apps: App[] = [
     nome: 'Descenda',
     frase: 'A árvore genealógica da sua família, construída junto com ela.',
     descricao: 'Comece por você, avance pelas gerações e convide os parentes para completar. Privado, gratuito e sem anúncios, direto no navegador.',
-    status: 'publicado',
+    status: 'em-breve', // app recusado na Play (21/12); o site funciona. Volta a 'publicado' quando sair na loja.
     site: 'https://descenda.com.br/',
     privacidade: 'https://descenda.com.br/privacidade',
     termos: 'https://descenda.com.br/termos',
@@ -328,6 +328,24 @@ export const apps: App[] = [
       { titulo: 'Funciona no meio do nada', texto: 'Sem internet, sem cadastro e sem localização. Backup grátis quando você quiser.' },
     ],
     capturas: ['Início com a viagem rolando', 'Abastecimento com o preço calculado', 'Quanto já foi na viagem', 'Anotar um gasto', 'Resumo da viagem', 'Cartão da viagem', 'Histórico de viagens'],
+  },
+  {
+    slug: 'que-quer-dizer',
+    nome: 'Que Quer Dizer?',
+    frase: 'Travou numa palavra do livro? Seleciona e entende na hora, sem internet.',
+    descricao: 'Um dicionário rápido para quem está lendo. Escreva, cole ou selecione a palavra no livro, e a explicação aparece por cima da página, do jeito que um amigo explicaria.',
+    status: 'em-breve',
+    play: 'com.quequerdizer.app',
+    dados: 'Sem cadastro e sem internet. O que você procura fica só no celular.',
+    cor: { fundo: '#F7F0E3', texto: '#2A2118', botao: '#B4472F', botaoTexto: '#FFF8EC' },
+    letra: { fonte: 'Fraunces', peso: 700 },
+    recursos: [
+      { titulo: 'Direto do livro', texto: 'Selecione a palavra no navegador, no PDF ou no leitor de e-book e toque em Que Quer Dizer? no menu.' },
+      { titulo: 'Acha do jeito que vier', texto: 'Sem acento, com erro de digitação ("excessão"), no plural ou com o verbo conjugado.' },
+      { titulo: 'Explicação que dá pra entender', texto: 'O sentido principal em destaque, como se fala, exemplo, palavras pra trocar e o contrário.' },
+      { titulo: 'Offline e privado', texto: 'Mais de 85 mil palavras do Wikcionário dentro do app. Tema escuro e letra grande.' },
+    ],
+    capturas: ['Significado por cima do livro', 'Busca com a palavra do dia', 'Verbo conjugado explicado', 'Erro de digitação corrigido', 'Resultado no tema escuro', 'Palavras guardadas'],
   },
 ];
 

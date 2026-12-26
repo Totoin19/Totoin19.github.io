@@ -26,7 +26,7 @@ const capa = await getImage({ src: imagem(app.slug, 'capa.jpg'), format: 'jpg', 
           <p>{app.descricao}</p>
           <div class="acoes">
             {play && <a class="botao cheio" href={play}>Baixar na Google Play</a>}
-            {app.site && <a class:list={['botao', play ? 'contorno' : 'cheio']} href={app.site}>Abrir o site</a>}
+            {app.site && <a class:list={['botao', play || app.status === 'em-breve' ? 'contorno' : 'cheio']} href={app.site}>Abrir o site</a>}
             {app.status === 'em-breve' && <a class="botao cheio" href={avisar}>Avisar no lançamento</a>}
           </div>
           {app.status === 'em-breve' && <p class="breve">Em breve na Google Play. Toque no botão, envie o e-mail pronto e eu respondo quando o app sair.</p>}
