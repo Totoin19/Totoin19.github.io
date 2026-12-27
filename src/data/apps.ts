@@ -347,6 +347,24 @@ export const apps: App[] = [
     ],
     capturas: ['Significado por cima do livro', 'Busca com a palavra do dia', 'Verbo conjugado explicado', 'Erro de digitação corrigido', 'Resultado no tema escuro', 'Palavras guardadas'],
   },
+  {
+    slug: 'corpo-solto',
+    nome: 'Corpo Solto',
+    frase: 'Alongamento guiado de 3 a 10 minutos: o app mostra, fala e conta o tempo.',
+    descricao: 'Sessões curtinhas para cada momento do dia, como acordar, a pausa no trabalho e antes de dormir. Cada alongamento tem desenho, explicação e uma voz guiando, sem cadastro e sem internet.',
+    status: 'em-breve',
+    play: 'com.corposolto.app',
+    dados: 'Sem cadastro. Suas sessões ficam só no celular.',
+    cor: { fundo: '#F4EFE6', texto: '#24302C', botao: '#3F6E58', botaoTexto: '#FFFCF6' },
+    letra: { fonte: 'Fredoka', peso: 700 },
+    recursos: [
+      { titulo: 'Alongamento guiado', texto: 'Desenho, explicação e voz em português. Um plim avisa a hora de trocar, e um lado vira o outro com o desenho espelhado.' },
+      { titulo: 'Pra cada momento', texto: 'Sessões de 3 a 10 minutos e 24 alongamentos, na cadeira, de pé ou no tapete.' },
+      { titulo: 'Hábito sem cobrança', texto: 'Meta da semana, calendário do mês, conquistas, lembrete e um cartão do mês pra compartilhar.' },
+      { titulo: 'Premium de uma vez', texto: 'Mais 8 sessões, monte a sua e sem anúncios. Compra única, sem assinatura.' },
+    ],
+    capturas: ['Sessão guiada', 'Início com a sessão de hoje', 'Um lado, depois o outro', 'Sessões e alongamentos', 'Como fazer cada alongamento', 'Cartão do mês', 'Premium'],
+  },
 ];
 
 export const linkPlay = (app: App) =>

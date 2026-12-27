@@ -83,6 +83,11 @@ APPS = {
         # sem a barra de status e sem os banners de anúncio de teste
         tela=('capturas/inicio.png', (0, 215, 1080, 2082)),
         capturas=[f'play/{n}.png' for n in ('01-janela', '02-inicio', '03-conjugado', '04-quase', '05-escuro', '06-palavras')]),
+    'corpo-solto': dict(
+        pasta='corpo-solto/store-assets', icone='play/icone-512.png', capa='play/destaque.png',
+        # a sessão rolando, sem as barras do sistema (essa tela não tem anúncio)
+        tela=('capturas/tocar.png', (0, 90, 1080, 2214)),
+        capturas=[f'play/{n}.png' for n in ('01-tocar', '02-inicio', '03-lado', '04-sessoes', '05-alongamento', '06-cartao', '07-premium')]),
 }
 
 
