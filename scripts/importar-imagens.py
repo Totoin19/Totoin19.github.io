@@ -48,6 +48,10 @@ APPS = {
         pasta='imperio-da-oficina/store-assets', icone='play/icone-512.png', capa='play/destaque.png',
         tela=('capturas/oficina.png', (0, 90, 1080, 2214)),
         capturas=[f'play/{n}.png' for n in ('01-oficina', '02-melhorias', '03-imperio', '04-volta', '05-dias')]),
+    'sorteia-ai': dict(
+        pasta='sorteia-ai/store-assets', icone='play/icone-512.png', capa='play/destaque.png',
+        tela=('capturas/times.png', (0, 90, 1080, 2214)),
+        capturas=[f'play/{n}.png' for n in ('01-times', '02-amigo-enviar', '03-amigo-revelar', '04-cartao', '05-nomes', '06-inicio', '07-jogadores')]),
     'doce-da-roca': dict(
         pasta='doce-da-roca/store-assets', icone='play/icone-512.png', capa='play/destaque.png',
         tela=('capturas/jogo.png', (0, 90, 1080, 2214)),
