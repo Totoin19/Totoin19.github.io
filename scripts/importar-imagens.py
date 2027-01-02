@@ -96,6 +96,11 @@ APPS = {
         # a sessão rolando, sem as barras do sistema (essa tela não tem anúncio)
         tela=('capturas/tocar.png', (0, 90, 1080, 2214)),
         capturas=[f'play/{n}.png' for n in ('01-tocar', '02-inicio', '03-lado', '04-sessoes', '05-alongamento', '06-cartao', '07-premium')]),
+    'botei-na-mala': dict(
+        pasta='botei-na-mala/store-assets', icone='play/icone-512.png', capa='play/destaque.png',
+        # a mala aberta, sem as barras do sistema (essa tela não tem anúncio)
+        tela=('capturas/aberta.png', (0, 90, 1080, 2214)),
+        capturas=[f'play/{n}.png' for n in ('01-aberta', '02-nova', '03-cartao', '04-inicio', '05-pronta', '06-item')]),
 }
 
 

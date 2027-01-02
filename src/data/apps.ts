@@ -401,6 +401,24 @@ export const apps: App[] = [
     ],
     capturas: ['Sessão guiada', 'Início com a sessão de hoje', 'Um lado, depois o outro', 'Sessões e alongamentos', 'Como fazer cada alongamento', 'Cartão do mês', 'Premium'],
   },
+  {
+    slug: 'botei-na-mala',
+    nome: 'Botei na Mala',
+    frase: 'A lista de viagem que já vem pronta: escolha a viagem e os dias, e marque o que já guardou.',
+    descricao: 'Praia, roça, trabalho, fim de semana, criança e bebê ou moto. A lista vem com a quantidade de roupa certa para os dias, você marca o que já foi para a mala e manda para quem vai junto. Funciona sem internet.',
+    status: 'em-breve',
+    play: 'com.boteinamala.app',
+    dados: 'Sem cadastro. Suas malas ficam só no seu celular.',
+    cor: { fundo: '#F3F7F4', texto: '#13312C', botao: '#D8452B', botaoTexto: '#FFFFFF' },
+    letra: { fonte: 'Rubik', peso: 800 },
+    recursos: [
+      { titulo: 'A lista vem pronta', texto: 'Seis tipos de viagem, com uns 30 itens em roupas, higiene, documentos, eletrônicos, remédios e extras.' },
+      { titulo: 'Quantidade pelos dias', texto: '5 dias, 5 camisetas. Mudou os dias, a lista acompanha, e a conta para em 10 dias porque dá para lavar roupa.' },
+      { titulo: 'Marque o que guardou', texto: 'Toque e o item vai para a mala. Coloque a data e veja quantos dias faltam para viajar.' },
+      { titulo: 'Manda para quem vai junto', texto: 'A mala vira imagem ou texto, inteira ou só o que falta. Use uma mala como base para a próxima.' },
+    ],
+    capturas: ['Mala aberta com os itens marcados', 'Nova mala: tipo de viagem, dias e data', 'Imagem com o que falta guardar', 'Suas malas com a contagem até a viagem', 'Mala pronta', 'Novo item com quantidade e categoria'],
+  },
 ];
 
 export const linkPlay = (app: App) =>
